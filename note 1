@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YT Class Recap - Naresh Sir (Optimized Print)</title>
+    <style>
+        /* --- FONTS --- */
+        @import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap');
+
+        /* --- VARIABLES --- */
+        :root {
+            --ink: #333;
+            --paper-bg: #ffffff;
+            
+            /* Pastel Palette */
+            --pink-sticky: #ffeef2;
+            --pink-border: #ffcdd2;
+            --blue-sticky: #e3f2fd;
+            --blue-border: #bbdefb;
+            --yellow-sticky: #fff9c4;
+            --yellow-border: #fff59d;
+            
+            --marker-green: #ccff90;
+            --marker-pink: #ffccbc;
+        }
+
+        body {
+            background-color: #f0f2f5; 
+            margin: 0;
+            padding: 20px; /* Reduced for screen */
+            color: var(--ink);
+            font-family: 'Patrick Hand', cursive;
+            font-size: 16pt; /* Balanced size */
+            line-height: 1.4; /* Tighter line height from screenshots */
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* --- THE PLANNER PAGE --- */
+        .page {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: var(--paper-bg);
+            background-image: none;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            /* CRITICAL FIX: Removed min-height: 100vh to stop ghost pages */
+            height: auto; 
+            border: 1px solid #d1d1d1;
+        }
+
+        /* --- HEADER --- */
+        header {
+            text-align: center;
+            margin-bottom: 30px; /* Reduced from 50px */
+            position: relative;
+        }
+
+        .title-sticker {
+            background-color: var(--pink-sticky);
+            border: 2px solid var(--pink-border);
+            padding: 15px 40px; /* Reduced padding */
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 3px 3px 0px rgba(255, 205, 210, 0.5);
+            transform: rotate(-1deg);
+        }
+
+        h1 {
+            font-family: 'Nunito', sans-serif;
+            font-size: 26pt;
+            margin: 0;
+            color: #d81b60;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .meta-tag {
+            font-family: 'Architects Daughter', cursive;
+            color: #880e4f;
+            font-size: 14pt;
+            margin-top: 5px;
+            display: block;
+            font-weight: bold;
+        }
+
+        /* --- QUESTION BLOCK --- */
+        .q-block {
+            margin-bottom: 25px; /* Reduced from 45px (Screenshot Fix) */
+            page-break-inside: avoid; /* Keeps block together */
+            break-inside: avoid;
+            padding-left: 5px;
+        }
+
+        .question-text {
+            font-family: 'Architects Daughter', cursive;
+            font-weight: bold;
+            font-size: 18pt;
+            color: #2c3e50;
+            margin-bottom: 8px; /* Reduced margin */
+            line-height: 1.3;
+        }
+
+        .options-list {
+            list-style: none;
+            padding-left: 15px;
+            margin-top: 8px;
+            margin-bottom: 12px;
+        }
+
+        .options-list li {
+            margin-bottom: 4px; /* Tighter list items */
+            position: relative;
+            padding-left: 25px;
+            font-size: 16pt;
+        }
+
+        .options-list li::before {
+            content: '○';
+            position: absolute;
+            left: 0;
+            color: #999;
+            font-weight: bold;
+            font-size: 16pt;
+        }
+
+        /* --- ANSWER --- */
+        .answer-pill {
+            background: linear-gradient(120deg, var(--marker-green) 0%, var(--marker-green) 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 50%;
+            background-position: 0 85%;
+            padding: 0 6px;
+            font-weight: bold;
+            font-size: 17pt;
+            color: #33691e;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* --- STICKY NOTE (Optimized for Space) --- */
+        .sticky-note {
+            background-color: var(--yellow-sticky);
+            border: 1px solid var(--yellow-border);
+            padding: 15px; /* Reduced from 25px */
+            margin-top: 10px; /* Reduced from 20px */
+            border-radius: 2px 2px 20px 2px;
+            box-shadow: 2px 3px 6px rgba(0,0,0,0.05);
+            position: relative;
+            font-size: 15pt;
+            width: 98%; /* Wider width to save vertical space (Screenshot Fix) */
+            margin-left: auto;
+            margin-right: auto;
+            page-break-inside: avoid;
+        }
+
+        .sticky-pink { background-color: var(--pink-sticky); border-color: var(--pink-border); }
+        .sticky-blue { background-color: var(--blue-sticky); border-color: var(--blue-border); }
+
+        .sticky-title {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 13pt;
+            color: #f57f17;
+            margin-bottom: 6px;
+            display: block;
+            border-bottom: 2px dashed rgba(0,0,0,0.1);
+            padding-bottom: 2px;
+        }
+        
+        .sticky-pink .sticky-title { color: #d81b60; }
+        .sticky-blue .sticky-title { color: #1e88e5; }
+
+        .sticky-note::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 48%;
+            width: 40px;
+            height: 20px;
+            background-color: rgba(0,0,0,0.03);
+            transform: rotate(-2deg);
+            z-index: 1;
+        }
+
+        .highlight-text {
+            background-color: var(--marker-pink);
+            padding: 0 4px;
+            border-radius: 3px;
+        }
+
+        strong { font-weight: 900; }
+
+        /* --- PRINT OPTIMIZATION (THE FIXES) --- */
+        @media print {
+            @page {
+                margin: 0.5cm; /* Tighter page margins */
+                size: auto;
+            }
+
+            body {
+                background-color: white;
+                padding: 0;
+                margin: 0;
+            }
+
+            .page {
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+                /* Tighter internal padding for print */
+                padding: 15px 20px !important; 
+                box-shadow: none;
+                border: none;
+                border-radius: 0;
+                min-height: 0 !important; /* CRITICAL FIX for blank pages */
+                height: auto !important;
+            }
+
+            /* Flatten design for print */
+            .title-sticker, .sticky-note {
+                box-shadow: none !important;
+                transform: none !important;
+            }
+
+            .q-block {
+                margin-bottom: 20px !important; /* Force tight spacing */
+            }
+
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    
+    <header>
+        <div class="title-sticker">
+            <h1>YT Class Recap</h1>
+            <span class="meta-tag">Subject: Fundamental of Nursing • Naresh Sir</span>
+        </div>
+    </header>
+
+    <div class="q-block">
+        <div class="question-text">Q1. Which is the correct ratio for acute hemolytic coagulopathy requiring massive transfusion?</div>
+        <ul class="options-list">
+            <li>A) RBC 1 : Plasma 1 : 0.25 Platelet concentrate</li>
+            <li>B) RBC 1 : Plasma 1 : 1 Platelet concentrate</li>
+            <li>C) RBC 1 : Plasma 1 : 4-6 Platelet concentrate</li>
+        </ul>
+        <div>✅ Answer: <span class="answer-pill">A) RBC 1 : Plasma 1 : 0.25 Platelet</span></div>
+        
+        <div class="sticky-note sticky-blue">
+            <span class="sticky-title">Coaching Explanation</span>
+            • <strong>Ratio vs Concentrate:</strong> The <em>ratio</em> is 1:1:1. But this question asks for <strong>concentrate</strong>.<br>
+            • One unit of Single Donor Platelet (SDP) is equal to 4-6 units of Random Donor Platelet (RDP).<br>
+            • So, 1 unit RBC + 1 unit Plasma requires only <strong>0.25 unit</strong> of Platelet concentrate (SDP) to match the ratio.
+        </div>
+    </div>
+
+    <div class="q-block">
+        <div class="question-text">Q2. Which transfusion reaction is most strongly associated with HLA (Human Leukocyte Antigen) antibodies in donor plasma?</div>
+        <ul class="options-list">
+            <li>A) Transfusion Related Acute Lung Injury (TRALI)</li>
+            <li>B) Acute Hemolytic Reaction</li>
+            <li>C) Transfusion Associated Circulatory Overload (TACO)</li>
+            <li>D) Sepsis</li>
+        </ul>
+        <div>✅ Answer: <span class="answer-pill">A) TRALI</span></div>
+
+        <div class="sticky-note sticky-pink">
+            <span class="sticky-title">Mechanism</span>
+            • Donor HLA antibodies react with Recipient's Leukocytes.<br>
+            • This causes activation of <strong>Neutrophils</strong> in lung capillaries.<br>
+            • Result: Non-cardiogenic Pulmonary Edema (TRALI). It is <strong>NOT</strong> a hemolytic reaction.
+        </div>
+    </div>
+
+    <div class="q-block">
+        <div class="question-text">Q3. A 30 yr old man received O+ve RBC. Within 10 mins, he developed fever, chills, hypotension, and flank pain. Which investigation is most specific for confirming diagnosis?</div>
+        <ul class="options-list">
+            <li>A) Indirect Antiglobulin Test</li>
+            <li>B) Direct Antiglobulin (Coombs) Test</li>
+            <li>C) Blood Culture</li>
+            <li>D) Reticulocyte Count</li>
+        </ul>
+        <div>✅ Answer: <span class="answer-pill">B) Direct Antiglobulin Test (DAT)</span></div>
+
+        <div class="sticky-note">
+            <span class="sticky-title">Clinical Picture</span>
+            • Symptoms (Fever, Chills, Flank Pain) within 10 mins = <strong>Acute Hemolytic Reaction</strong>.<br>
+            • The specific confirmatory test is the <strong>Direct Coombs Test</strong>.
+        </div>
+    </div>
+
+    <div class="q-block">
+        <div class="question-text">Q4. Which blood component has the HIGHEST chance of causing Transfusion Transmitted Infection?</div>
+        <ul class="options-list">
+            <li>A) Platelets</li>
+            <li>B) Packed RBC</li>
+            <li>C) Plasma</li>
+            <li>D) Whole Blood</li>
+        </ul>
+        <div>✅ Answer: <span class="answer-pill">A) Platelets</span></div>
+
+        <div class="sticky-note sticky-blue">
+            <span class="sticky-title">Reasoning</span>
+            • Bacteria grow fastest at room/high temperature.<br>
+            • <strong>Platelets</strong> are stored at <strong>Room Temp (22-24°C)</strong> in an agitator.<br>
+            • RBCs (2-8°C) and Plasma (-20 to -40°C) are stored cold, inhibiting bacterial growth.
+        </div>
+    </div>
+
+    <div class="q-block">
+        <div class="question-text">Q5. Which of the following is NOT correct about usage/storage of blood components?</div>
+        <ul class="options-list">
+            <li>A) Packed RBC stored 42 days at 4°C</li>
+            <li>B) Platelets stored 3-7 days at 20-24°C</li>
+            <li>C) Granulocytes at room temp for 24 hrs</li>
+            <li>D) Plasma is cryopreserved at -4°C</li>
+        </ul>
+        <div>✅ Answer: <span class="answer-pill">D) Plasma is cryopreserved at -4°C</span></div>
+        <div class="sticky-note">
+            <span class="sticky-title">Correction</span>
+            • <strong>Plasma (FFP)</strong> is stored at <strong>-20°C to -40°C</strong> (Frozen), NOT -4°C.<br>
+            • It is thawed using tap water before use.
+        </div>
+    </div>
+
+    <div class="q-block">
+        <div class="question-text">Q6. Leukoreduction (removing WBCs) reduces all complications EXCEPT:</div>
+        <ul class="options-list">
+            <li>A) Mismatched Blood Transfusion</li>
+            <li>B) Febrile Non-Hemolytic Reaction</li>
+            <li>C) CMV Transmission</li>
+            <li>D) Immunization</li>
+        </ul>
+        <div>✅ Answer: <span class="answer-pill">A) Mismatched Blood Transfusion</span></div>
+        <div class="sticky-note sticky-pink">
+            <span class="sticky-title">Logic</span>
+            • Leukoreduction removes WBCs to prevent reactions caused by WBCs (Febrile reaction, CMV).<br>
+            • <strong>Mismatch</strong> is caused by <strong>RBC Antigens</strong> (ABO incompatibility), which has nothing to do with WBCs.
+        </div>
+    </div>
+
+    <div class="q-block">
+        <div class="question-text">Q7. Which is the immunodominant sugar in patients with Blood Group A?</div>
+        <ul class="options-list">
+            <li>A) N-acetyl glucosamine</li>
+            <li>B) N-acetyl galactosamine</li>
+            <li>C) Galactose</li>
+            <li>D) Fructose</li>
+        </ul>
+        <div>✅ Answer: <span class="answer-pill">B) N-acetyl galactosamine</span></div>
+        <div class="sticky-note sticky-blue">
+            <span class="sticky-title">Blood Group Sugars</span>
+            • <strong>Group A:</strong> N-acetyl <span class="highlight-text">Galactosamine</span>.<br>
+            • <strong>Group B:</strong> <span class="highlight-text">Galactose</span>.<br>
+            • <strong>Group AB:</strong> Both.<br>
+            • <strong>Group O:</strong> None (H-antigen only).
+        </div>
+    </div>
+
+    <div class="q-block">
+        <div class="question-text">Q8. Lethal Triad of Death in trauma includes:</div>
+        <ul class="options-list">
+            <li>A) Acidosis, Hypothermia, Coagulopathy</li>
+            <li>B) Alkalosis, Hypothermia, Coagulopathy</li>
+            <li>C) Acidosis, Hyperthermia, Coagulopathy</li>
+        </ul>
+        <div>✅ Answer: <span class="answer-pill">A) Acidosis, Hypothermia, Coagulopathy</span></div>
+        <div class="sticky-note">
+            <span class="sticky-title">Trauma Triad</span>
+            Also known as the <strong>Trauma Triad of Death</strong>.<br>
+            1. <strong>Acidosis</strong> (Metabolic)<br>
+            2. <strong>Hypothermia</strong> (Body gets cold)<br>
+            3. <strong>Coagulopathy</strong> (Bleeding doesn't stop)
+        </div>
+    </div>
+
+    <div class="q-block">
+        <div class="question-text">Q9. Which complications occur after massive blood transfusion?</div>
+        <ul class="options-list">
+            <li>1. Hypokalemia</li>
+            <li>2. Hyperkalemia</li>
+            <li>3. Hypocalcemia</li>
+            <li>4. Metabolic Acidosis</li>
+        </ul>
+        <div>✅ Answer: <span class="answer-pill">2 & 3 (Hyperkalemia & Hypocalcemia)</span></div>
+        <div class="sticky-note sticky-pink">
+            <span class="sticky-title">Side Effects</span>
+            • <strong>Hyperkalemia:</strong> Stored RBCs leak potassium (Old blood).<br>
+            • <strong>Hypocalcemia:</strong> Citrate (preservative) binds to calcium.<br>
+            • <strong>Metabolic Alkalosis:</strong> Liver converts Citrate to Bicarbonate (if liver is healthy).
+        </div>
+    </div>
+
+    <div class="q-block">
+        <div class="question-text">Q10. Cryoprecipitate can be used in all EXCEPT:</div>
+        <ul class="options-list">
+            <li>A) Von Willebrand Disease</li>
+            <li>B) Hemophilia A</li>
+            <li>C) Hemophilia B</li>
+            <li>D) Factor XIII deficiency</li>
+        </ul>
+        <div>✅ Answer: <span class="answer-pill">C) Hemophilia B</span></div>
+        <div class="sticky-note sticky-blue">
+            <span class="sticky-title">Content</span>
+            • Cryoprecipitate contains: Factor VIII, Factor XIII, Fibrinogen, vWF.<br>
+            • It does <strong>NOT</strong> contain Factor IX.<br>
+            • Hemophilia B is Factor IX deficiency, so Cryo is useless. Use <strong>FFP</strong> instead.
+        </div>
+    </div>
+
+    <div class="q-block">
+        <div class="question-text">Q11. 65 yr old with Chronic Kidney Disease received 2 units RBC. Developed acute dyspnea, elevated JVP, hypertension, basal crackles. Diagnosis?</div>
+        <ul class="options-list">
+            <li>A) TRALI</li>
+            <li>B) TACO (Circulatory Overload)</li>
+            <li>C) Febrile Reaction</li>
+            <li>D) Acute Hemolytic</li>
+        </ul>
+        <div>✅ Answer: <span class="answer-pill">B) TACO (Circulatory Overload)</span></div>
+        <div class="sticky-note">
+            <span class="sticky-title">Key Signs</span>
+            • <strong>Elevated JVP + Hypertension + Crackles</strong> = Fluid Overload.<br>
+            • Patient has CKD (kidney failure), so they cannot handle extra fluid volume.<br>
+            • <strong>Difference:</strong> TRALI has <em>Hypotension</em>. TACO has <em>Hypertension</em>.
+        </div>
+    </div>
+
+    <div style="text-align:center; font-family:'Architects Daughter'; color:#999; margin-top:50px; font-size: 16pt;">
+        ~ Study Hard & Good Luck! ~
+    </div>
+
+</div>
+
+</body>
+</html>
